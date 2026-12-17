@@ -1,0 +1,536 @@
+:root {
+  --primary: #0037b0;
+  --primary-bright: #1d4ed8;
+  --text: #1a1b23;
+  --muted: #434655;
+  --outline: #c4c5d7;
+  --surface: #faf8ff;
+  --surface-low: #f3f2fe;
+  --surface-high: #e8e7f3;
+  --success: #1f6e43;
+  --secondary: #006399;
+}
+
+.app-shell {
+  min-height: 100vh;
+  background: var(--surface);
+  color: var(--text);
+}
+
+.container,
+.nav-inner {
+  width: min(1280px, calc(100% - 48px));
+  margin-inline: auto;
+}
+
+.topbar {
+  position: sticky;
+  top: 0;
+  z-index: 40;
+  height: 64px;
+  background: #fff;
+  border-bottom: 1px solid var(--outline);
+}
+
+.nav-inner {
+  height: 64px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 24px;
+}
+
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  color: var(--text);
+  text-decoration: none;
+  font: 600 26px/32px 'Wix Madefor Display', sans-serif;
+}
+
+.brand-mark {
+  width: 32px;
+  height: 32px;
+  display: grid;
+  place-items: center;
+  border-radius: 4px;
+  background: var(--primary);
+  color: #fff;
+  font: 700 12px/1 'Red Hat Mono', monospace;
+  letter-spacing: 0;
+}
+
+.primary-nav {
+  display: flex;
+  align-items: center;
+  gap: 24px;
+  margin-right: auto;
+  margin-left: 24px;
+}
+
+.primary-nav a {
+  display: flex;
+  align-items: center;
+  height: 64px;
+  color: var(--muted);
+  text-decoration: none;
+  font-size: 14px;
+  font-weight: 700;
+  border-bottom: 2px solid transparent;
+}
+
+.primary-nav a.active {
+  color: var(--primary);
+  border-bottom-color: var(--primary);
+}
+
+.nav-actions,
+.nav-actions button,
+.nav-actions a {
+  display: flex;
+  align-items: center;
+}
+
+.nav-actions {
+  gap: 16px;
+}
+
+.saved-button {
+  gap: 8px;
+  height: 40px;
+  padding: 0 12px;
+  border: 1px solid var(--outline);
+  border-radius: 4px;
+  background: #fff;
+  color: var(--text);
+  font-size: 12px;
+  font-weight: 700;
+}
+
+.saved-button .material-symbols-outlined { color: var(--primary); }
+
+.saved-badge {
+  min-width: 20px;
+  height: 20px;
+  display: inline-grid;
+  place-items: center;
+  border-radius: 999px;
+  background: var(--primary);
+  color: #fff;
+  font-size: 12px;
+}
+
+.primary-button {
+  min-height: 40px;
+  justify-content: center;
+  border: 0;
+  border-radius: 4px;
+  background: var(--primary);
+  color: #fff;
+  padding: 10px 20px;
+  text-decoration: none;
+  font-size: 14px;
+  font-weight: 700;
+  transition: background 120ms ease-out;
+}
+
+.primary-button:hover { background: var(--primary-bright); }
+
+.hero-section {
+  background: #fff;
+  border-bottom: 1px solid var(--outline);
+}
+
+.hero-grid {
+  min-height: 520px;
+  display: grid;
+  grid-template-columns: 7fr 5fr;
+  gap: 32px;
+  align-items: center;
+  padding-block: 48px;
+}
+
+.hero-copy,
+.search-dock,
+.featured-content,
+.panel-heading,
+.mortgage-controls,
+.valuation-panel form,
+.section-heading,
+.section-heading-row > div,
+.listing-content,
+.listing-content > div,
+.payment-summary,
+.payment-summary dl,
+.insight-card,
+.insight-card > div,
+.map-canvas,
+.map-panel aside,
+.agent-card,
+.agent-info,
+.footer-inner,
+.footer-inner > div {
+  display: flex;
+  flex-direction: column;
+}
+
+.hero-copy { gap: 24px; }
+.hero-kicker { display: flex; align-items: center; gap: 8px; }
+.status-badge {
+  padding: 2px 10px;
+  border-radius: 999px;
+  background: #7bc2ff;
+  color: #004f7b;
+  font-size: 12px;
+  font-weight: 700;
+}
+.listing-count { color: var(--muted); font: 400 14px/20px 'Red Hat Mono', monospace; }
+
+h1, h2, h3, p { margin: 0; }
+.hero-copy h1 {
+  max-width: 780px;
+  font: 600 52px/58px 'Wix Madefor Display', sans-serif;
+  letter-spacing: -0.75px;
+}
+.hero-description { max-width: 720px; color: var(--muted); font-size: 16px; line-height: 24px; }
+
+.search-dock {
+  gap: 16px;
+  padding: 24px;
+  background: var(--surface);
+  border: 1px solid var(--outline);
+  border-radius: 8px;
+}
+
+.search-tabs { display: flex; gap: 24px; border-bottom: 1px solid var(--outline); }
+.search-tabs button {
+  padding: 0 0 12px;
+  border: 0;
+  border-bottom: 2px solid transparent;
+  background: transparent;
+  color: var(--muted);
+  font-size: 14px;
+  font-weight: 700;
+}
+.search-tabs button.selected { color: var(--primary); border-bottom-color: var(--primary); }
+
+.search-form {
+  display: grid;
+  grid-template-columns: 5fr 3fr 2fr 2fr;
+  gap: 16px;
+  align-items: end;
+}
+.search-form label,
+.mortgage-controls label,
+.valuation-panel form label {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+.search-form label > span,
+.mortgage-controls label > span,
+.valuation-panel form label > span,
+.range-label div span {
+  font-size: 12px;
+  font-weight: 700;
+}
+.input-with-icon { position: relative; }
+.input-with-icon .material-symbols-outlined { position: absolute; left: 12px; top: 10px; color: #747686; }
+.search-form input,
+.search-form select,
+.mortgage-controls input,
+.mortgage-controls select,
+.valuation-panel input {
+  width: 100%;
+  height: 42px;
+  border: 1px solid var(--outline);
+  border-radius: 4px;
+  background: #fff;
+  color: var(--text);
+  padding: 8px 12px;
+  outline: none;
+}
+.search-form input { padding-left: 40px; }
+.search-form input:focus,
+.search-form select:focus,
+.mortgage-controls input:focus,
+.mortgage-controls select:focus,
+.valuation-panel input:focus { border-color: var(--primary); box-shadow: 0 0 0 1px var(--primary); }
+.search-button { width: 100%; }
+
+.featured-card,
+.listing-card,
+.mortgage-panel,
+.valuation-panel,
+.agent-card,
+.map-panel {
+  background: #fff;
+  border: 1px solid var(--outline);
+  border-radius: 8px;
+  overflow: hidden;
+}
+.featured-card { align-self: stretch; }
+.featured-image,
+.listing-image { position: relative; overflow: hidden; background: var(--surface-low); }
+.featured-image { height: 310px; }
+.featured-image img,
+.listing-image img { width: 100%; height: 100%; object-fit: cover; }
+.featured-badge {
+  position: absolute;
+  left: 12px;
+  top: 12px;
+  padding: 4px 10px;
+  border: 1px solid var(--outline);
+  border-radius: 999px;
+  background: #fff;
+  font-size: 12px;
+  font-weight: 700;
+}
+.featured-content { gap: 8px; padding: 24px; }
+.featured-content header,
+.featured-footer,
+.listing-content header,
+.listing-content footer,
+.section-heading-row,
+.listing-controls,
+.filter-chips,
+.view-toggle,
+.insight-card header,
+.agent-info {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+.featured-content h2 { font: 700 22px/28px 'Red Hat Mono', monospace; }
+.featured-content header > span { color: var(--secondary); font-size: 12px; font-weight: 700; }
+.featured-content > p,
+.listing-content p { color: var(--muted); font: 400 14px/20px 'Red Hat Mono', monospace; }
+.featured-footer { margin-top: 8px; padding-top: 16px; border-top: 1px solid var(--outline); }
+.featured-footer strong { font-size: 16px; }
+.featured-footer button,
+.listing-content footer button {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  border: 0;
+  background: transparent;
+  color: var(--primary);
+  font-size: 14px;
+  font-weight: 700;
+}
+
+.listings-section,
+.insights-section { padding-block: 48px; }
+.section-heading-row { align-items: flex-end; margin-bottom: 24px; }
+.section-heading-row > div { gap: 4px; }
+.section-heading-row h2,
+.panel-heading h2,
+.section-heading h2 { font: 600 36px/42px 'Wix Madefor Display', sans-serif; }
+.section-heading-row p,
+.panel-heading p,
+.section-heading p { color: var(--muted); font-size: 14px; }
+.listing-controls {
+  flex: 1;
+  flex-direction: column;
+  align-items: flex-end;
+  justify-content: flex-end;
+  gap: 16px;
+}
+.filter-chips {
+  width: auto;
+  margin-left: auto;
+  margin-right: 0;
+  justify-content: flex-end;
+  gap: 8px;
+}
+.view-toggle { margin-left: auto; }
+.filter-chips button,
+.view-toggle button {
+  height: 34px;
+  padding-inline: 12px;
+  border: 1px solid var(--outline);
+  border-radius: 999px;
+  background: #fff;
+  color: var(--text);
+  font-size: 12px;
+  font-weight: 700;
+}
+.filter-chips button.selected { border-color: var(--primary); background: var(--primary); color: #fff; }
+.view-toggle { gap: 4px; height: 48px; padding: 4px; border: 1px solid var(--outline); border-radius: 4px; background: var(--surface-low); }
+.view-toggle button { display: flex; align-items: center; gap: 4px; border: 0; border-radius: 2px; background: transparent; color: var(--muted); }
+.view-toggle button.selected { border: 1px solid var(--outline); background: #fff; color: var(--text); }
+.view-toggle .material-symbols-outlined { font-size: 16px; }
+
+.listing-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 24px; }
+.listing-card,
+.listing-card *:not(.material-symbols-outlined) {
+  font-family: sans-serif !important;
+}
+.listing-card { display: flex; flex-direction: column; background: #fff; }
+.listing-image { height: 220px; }
+.listing-image button {
+  position: absolute;
+  top: 12px;
+  right: 12px;
+  width: 36px;
+  height: 36px;
+  display: grid;
+  place-items: center;
+  border: 1px solid var(--outline);
+  border-radius: 4px;
+  background: #fff;
+  color: var(--text);
+}
+.listing-image button.saved { color: #dc2626; }
+.listing-image button.saved .material-symbols-outlined {
+  color: #dc2626;
+  font-variation-settings: 'FILL' 1, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+}
+.listing-content { flex: 1; justify-content: space-between; gap: 16px; padding: 24px; background: #fff; }
+.listing-content > div { align-items: flex-start; gap: 4px; }
+.listing-content header { width: 100%; }
+.listing-content h3 { font: 700 22px/28px 'Red Hat Mono', monospace; }
+.listing-badge { padding: 2px 8px; border-radius: 999px; font-size: 12px; font-weight: 700; }
+.listing-badge.success { background: white; color: #fff; }
+.listing-badge.secondary { background: #7bc2ff; color: #004f7b; }
+.listing-content strong { font-size: 16px; }
+.listing-content footer { width: 100%; margin-top: 8px; padding: 16px 0 0; border-top: 1px solid var(--outline); background: #fff; color: var(--text); }
+.listing-content footer span { color: var(--muted); font: 400 14px/20px 'Red Hat Mono', monospace; }
+
+.map-panel { display: grid; grid-template-columns: 8fr 4fr; min-height: 380px; }
+.map-canvas { justify-content: space-between; padding: 32px; background: var(--surface-low); border-right: 1px solid var(--outline); }
+.map-heading { display: flex; justify-content: space-between; }
+.map-heading span { color: var(--muted); font: 400 14px/20px 'Red Hat Mono', monospace; }
+.map-pins { width: min(520px, 100%); display: grid; grid-template-columns: repeat(2, 1fr); gap: 24px; margin: 24px auto; }
+.map-pins button { min-height: 44px; border: 1px solid var(--outline); border-radius: 4px; background: #fff; text-align: left; padding: 8px 12px; font: 400 14px/20px 'Red Hat Mono', monospace; }
+.map-pins button.selected { border-color: var(--primary); background: var(--primary); color: #fff; }
+.map-canvas > p { color: var(--muted); }
+.map-panel aside { justify-content: space-between; gap: 16px; padding: 24px; }
+.map-panel aside > div { display: flex; flex-direction: column; gap: 8px; }
+.map-panel aside > div > span { color: var(--secondary); font-size: 12px; font-weight: 700; }
+.map-panel aside h3 { font-size: 20px; }
+.map-panel aside strong { color: var(--primary); font: 700 22px/28px 'Red Hat Mono', monospace; }
+.map-panel aside p { color: var(--muted); }
+
+.utility-section { background: var(--surface-low); border-block: 1px solid var(--outline); }
+.utility-grid { display: grid; grid-template-columns: 7fr 5fr; gap: 32px; padding-block: 48px; }
+.mortgage-panel,
+.valuation-panel { padding: 32px; }
+.panel-heading { gap: 4px; }
+.mortgage-grid { display: grid; grid-template-columns: 7fr 5fr; gap: 24px; margin-top: 24px; }
+.mortgage-controls { gap: 16px; }
+.range-label div { display: flex; align-items: center; justify-content: space-between; }
+.range-label strong { font: 400 14px/20px 'Red Hat Mono', monospace; }
+.range-label input { accent-color: var(--primary); border: 0; box-shadow: none !important; padding: 0; }
+.two-fields { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+.mortgage-controls input,
+.mortgage-controls select,
+.valuation-panel input { height: 38px; }
+.payment-summary { min-width: 0; gap: 16px; padding: 24px; border: 1px solid var(--outline); border-radius: 4px; background: #fff; }
+.payment-summary > div { min-width: 0; gap: 8px; }
+.payment-summary > div span { color: var(--muted); font-size: 12px; font-weight: 700; }
+.payment-summary .monthly-payment strong {
+  display: flex;
+  align-items: baseline;
+  flex-wrap: wrap;
+  gap: 6px;
+  color: var(--primary);
+  font-size: 22px;
+  line-height: 28px;
+  font-weight: 700;
+  font-family: sans-serif;
+}
+.payment-summary .monthly-payment strong small { font-size: 16px; font-weight: 700; }
+.payment-summary dl { gap: 8px; margin: 0; padding-top: 16px; border-top: 1px solid var(--outline); }
+.payment-summary dl div { display: flex; align-items: baseline; justify-content: space-between; gap: 12px; }
+.payment-summary dt { color: var(--muted); font-size: 14px; }
+.payment-summary dd { margin: 0; white-space: nowrap; font: 700 14px/20px sans-serif; }
+.valuation-panel { justify-content: space-between; }
+.valuation-panel form { flex: 1; gap: 16px; margin-top: 24px; }
+.valuation-result { display: flex; flex-direction: column; gap: 4px; padding: 16px; border: 1px solid var(--outline); border-radius: 4px; background: var(--surface-low); }
+.valuation-result span { color: var(--secondary); font-size: 12px; font-weight: 700; }
+.valuation-result strong { font: 700 22px/28px 'Red Hat Mono', monospace; }
+.valuation-result p { color: var(--muted); font: 400 14px/20px 'Red Hat Mono', monospace; }
+
+.updated { color: var(--muted); font: 400 14px/20px 'Red Hat Mono', monospace; }
+.insight-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 24px; }
+.insight-card { height: 150px; justify-content: space-between; gap: 16px; padding: 24px; border: 1px solid var(--outline); border-radius: 8px; background: #fff; color: var(--text); text-decoration: none; transition: border 120ms ease-out; }
+.insight-card:hover { border-color: var(--primary); }
+.insight-card h3 { font-size: 16px; }
+.insight-card header span { color: var(--success); font: 400 14px/20px 'Red Hat Mono', monospace; }
+.insight-card > div { gap: 4px; }
+.insight-card strong { font: 700 22px/28px 'Red Hat Mono', monospace; }
+.insight-card p { color: var(--muted); font: 400 14px/20px 'Red Hat Mono', monospace; }
+
+.agents-section { background: #fff; border-top: 1px solid var(--outline); }
+.agents-section > .container { padding-block: 48px; }
+.section-heading { gap: 4px; margin-bottom: 24px; }
+.agent-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 24px; }
+.agent-card { justify-content: space-between; gap: 16px; padding: 24px; background: var(--surface); }
+.agent-info { flex-direction: row; justify-content: flex-start; gap: 16px; }
+.agent-info img { width: 64px; height: 64px; border: 1px solid var(--outline); border-radius: 4px; object-fit: cover; }
+.agent-info > div { display: flex; flex-direction: column; }
+.agent-info h3 { font-size: 20px; }
+.agent-info p { color: var(--secondary); font-size: 14px; }
+.agent-info span { color: var(--muted); font: 400 14px/20px 'Red Hat Mono', monospace; }
+.agent-actions { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+.agent-actions button { height: 40px; border: 1px solid var(--outline); border-radius: 4px; background: #fff; color: var(--text); font-size: 14px; font-weight: 700; }
+.agent-actions button:first-child { border-color: var(--success); background: var(--success); color: #fff; }
+
+footer { background: #2e3039; color: #f0f0fb; }
+.footer-inner { min-height: 150px; flex-direction: row; align-items: center; justify-content: space-between; gap: 24px; }
+.footer-inner > div { gap: 4px; }
+.footer-inner > div strong { font: 600 26px/32px 'Wix Madefor Display', sans-serif; }
+.footer-inner p { color: #c4c5d7; font-size: 14px; }
+.footer-inner nav { display: flex; flex-wrap: wrap; gap: 24px; }
+.footer-inner nav a { color: #f0f0fb; text-decoration: none; font-size: 12px; font-weight: 700; }
+
+.toast { position: fixed; right: 24px; bottom: 24px; z-index: 50; max-width: 380px; display: flex; align-items: center; justify-content: space-between; gap: 16px; padding: 16px 24px; border: 1px solid #747686; border-radius: 8px; background: #2e3039; color: #f0f0fb; box-shadow: 0 12px 32px rgba(26, 27, 35, 0.18); }
+.toast button { border: 0; background: transparent; color: #b7c4ff; font-size: 12px; font-weight: 700; }
+
+.material-symbols-outlined {
+  font-family: 'Material Symbols Outlined';
+  font-size: 20px;
+  font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+  line-height: 1;
+}
+
+@media (max-width: 1024px) {
+  .primary-nav { display: none; }
+  .hero-grid { grid-template-columns: 1fr; }
+  .hero-copy h1 { font-size: 44px; line-height: 50px; }
+  .featured-card { max-width: 680px; }
+  .utility-grid { grid-template-columns: 1fr; }
+  .insight-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .agent-grid { grid-template-columns: 1fr; }
+}
+
+@media (max-width: 700px) {
+  .container,
+  .nav-inner { width: min(100% - 32px, 1280px); }
+  .saved-label { display: none; }
+  .nav-list-button { display: none; }
+  .hero-grid { padding-block: 32px; }
+  .hero-copy h1 { font-size: 32px; line-height: 38px; }
+  .search-form { grid-template-columns: 1fr; }
+  .featured-image { height: 220px; }
+  .section-heading-row { align-items: flex-start; flex-direction: column; gap: 16px; }
+  .section-heading-row h2,
+  .panel-heading h2,
+  .section-heading h2 { font-size: 28px; line-height: 34px; }
+  .listing-controls { width: 100%; align-items: flex-end; flex-direction: column; }
+  .filter-chips { width: auto; margin-left: auto; margin-right: 0; flex-wrap: wrap; justify-content: flex-end; }
+  .view-toggle { margin-left: auto; }
+  .listing-grid { grid-template-columns: 1fr; }
+  .listing-image { height: 210px; }
+  .map-panel { grid-template-columns: 1fr; }
+  .map-canvas { min-height: 300px; border-right: 0; border-bottom: 1px solid var(--outline); }
+  .map-pins { grid-template-columns: 1fr; gap: 8px; }
+  .mortgage-grid { grid-template-columns: 1fr; }
+  .two-fields { grid-template-columns: 1fr; }
+  .insight-grid { grid-template-columns: 1fr; }
+  .footer-inner { padding-block: 32px; flex-direction: column; align-items: flex-start; }
+  .footer-inner nav { gap: 16px; }
+  .toast { left: 16px; right: 16px; bottom: 16px; max-width: none; }
+}
