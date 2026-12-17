@@ -1,18 +1,20 @@
-import { StrictMode, useState } from 'react'
+import { StrictMode } from 'react'
 import { createRoot } from 'react-dom/client'
 import { BrowserRouter, useLocation } from 'react-router-dom'
 import './index.css'
 import App from './App.jsx'
 import Header from './pages/header.jsx'
 import Footer from './pages/footer.jsx'
+import { useSavedProperties } from './data/savedProperties.js'
 
-function RootLayout({ savedCount }) {
+function RootLayout() {
   const { pathname } = useLocation()
   const isPostPropertyPage = pathname === '/post-property'
+  const savedProperties = useSavedProperties()
 
   return (
     <>
-      {!isPostPropertyPage && <Header savedCount={savedCount} />}
+      {!isPostPropertyPage && <Header savedCount={savedProperties.length} />}
       <App />
       {!isPostPropertyPage && <Footer />}
     </>
@@ -20,12 +22,10 @@ function RootLayout({ savedCount }) {
 }
 
 function Root() {
-  const [savedCount] = useState(3)
-
   return (
     <StrictMode>
       <BrowserRouter>
-        <RootLayout savedCount={savedCount} />
+        <RootLayout />
       </BrowserRouter>
     </StrictMode>
   )

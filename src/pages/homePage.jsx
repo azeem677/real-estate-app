@@ -2,6 +2,7 @@ import { useMemo, useState } from 'react'
 import { Link } from 'react-router-dom'
 import houseOneImage from '../assets/house 1.avif'
 import { propertyListings } from '../data/propertyListings.js'
+import { toggleSavedProperty, useSavedProperties } from '../data/savedProperties.js'
 
 const listings = propertyListings.filter((listing) => [
   'islamabad-f7-sector',
@@ -26,6 +27,7 @@ export default function HomePage() {
   const [rate, setRate] = useState(14.5)
   const [term, setTerm] = useState(20)
   const [valuationAddress, setValuationAddress] = useState('10 Marla, DHA Phase 8, Lahore')
+  const savedProperties = useSavedProperties()
 
   const mortgage = useMemo(() => {
     const financed = price * (1 - down / 100)
@@ -36,6 +38,15 @@ export default function HomePage() {
   }, [price, down, rate, term])
 
   const visibleListings = listings.filter((listing) => filter === 'all' || listing.category === filter)
+
+  const saveProperty = (listing) => {
+    try {
+      const saved = toggleSavedProperty(listing)
+      setToast(saved ? `${listing.address} saved.` : `${listing.address} removed from saved.`)
+    } catch {
+      setToast('Could not update saved properties. Check browser storage settings and try again.')
+    }
+  }
 
   return (
     <div className="min-h-screen bg-[#faf8ff] text-slate-900">
@@ -105,8 +116,8 @@ export default function HomePage() {
                       </div>
                     </article>
                   </Link>
-                  <button type="button" aria-label={`Save ${listing.address}`} onClick={() => setToast(`Saved ${listing.address}.`)} className="absolute right-3 top-3 grid h-9 w-9 place-items-center rounded border border-slate-300 bg-white">
-                    <span className="material-symbols-outlined text-[20px]">favorite</span>
+                  <button type="button" aria-label={`${savedProperties.some((saved) => saved.id === listing.id) ? 'Remove' : 'Save'} ${listing.address}`} aria-pressed={savedProperties.some((saved) => saved.id === listing.id)} onClick={() => saveProperty(listing)} className="absolute right-3 top-3 grid h-9 w-9 place-items-center rounded border border-slate-300 bg-white">
+                    <span className="material-symbols-outlined text-[20px]">{savedProperties.some((saved) => saved.id === listing.id) ? 'bookmark' : 'bookmark_border'}</span>
                   </button>
                 </div>
               ))}

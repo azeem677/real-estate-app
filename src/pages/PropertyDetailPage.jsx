@@ -1,6 +1,7 @@
 import { useState } from 'react'
 import { Link, useLocation, useParams } from 'react-router-dom'
 import { getPropertyById } from '../data/propertyListings.js'
+import { toggleSavedProperty, useSavedProperties } from '../data/savedProperties.js'
 import houseOneImage from '../assets/house 1.avif'
 import houseTwoImage from '../assets/house 2.jpg'
 
@@ -8,8 +9,9 @@ export default function PropertyDetailPage() {
   const { propertyId } = useParams()
   const location = useLocation()
   const property = getPropertyById(propertyId) || location.state?.property
-  const [saved, setSaved] = useState(false)
   const [requestSent, setRequestSent] = useState(false)
+  const [saveMessage, setSaveMessage] = useState('')
+  const savedProperties = useSavedProperties()
 
   if (!property) {
     return (
@@ -23,16 +25,27 @@ export default function PropertyDetailPage() {
 
   const backPath = location.state?.from || '/buy'
   const photos = [property.image, houseTwoImage, houseOneImage]
+  const isSaved = savedProperties.some((savedProperty) => savedProperty.id === property.id)
+
+  const handleSave = () => {
+    try {
+      const saved = toggleSavedProperty(property)
+      setSaveMessage(saved ? 'Property saved to your shortlist.' : 'Property removed from your shortlist.')
+    } catch {
+      setSaveMessage('Could not update saved properties. Check browser storage settings and try again.')
+    }
+  }
 
   return (
     <main className="min-h-screen bg-[#faf8ff] text-slate-900">
       <div className="mx-auto max-w-7xl px-4 py-6 sm:px-6">
         <div className="mb-5 flex flex-wrap items-center justify-between gap-3">
           <Link to={backPath} className="text-sm font-bold text-slate-700 no-underline hover:text-blue-700">← Back to listings</Link>
-          <button type="button" onClick={() => setSaved((value) => !value)} aria-pressed={saved} className="rounded border border-slate-300 bg-white px-4 py-2 text-sm font-bold">
-            {saved ? '♥ Saved' : '♡ Save listing'}
+          <button type="button" onClick={handleSave} aria-pressed={isSaved} className="rounded border border-slate-300 bg-white px-4 py-2 text-sm font-bold">
+            {isSaved ? '♥ Saved' : '♡ Save listing'}
           </button>
         </div>
+        {saveMessage && <p role="status" className="mb-4 text-sm font-medium text-slate-600">{saveMessage}</p>}
 
         <section aria-label="Property photos" className="grid gap-3 overflow-hidden rounded-lg md:grid-cols-[2fr_1fr]">
           <img src={photos[0]} alt={`${property.address} exterior`} className="h-64 w-full object-cover sm:h-96" />

@@ -1,113 +1,214 @@
 import { useState } from 'react'
 import { Link } from 'react-router-dom'
 import { propertyListings } from '../data/propertyListings.js'
+import { toggleSavedProperty, useSavedProperties } from '../data/savedProperties.js'
+
+const initialFilters = {
+  keyword: '',
+  minPrice: '0',
+  maxPrice: '5000',
+  area: 'Any',
+  types: ['house', 'condo', 'plot'],
+  verifiedOnly: false,
+  possessionReady: false,
+  cornerOrPark: false,
+}
+
+const typeOptions = [
+  ['house', 'Houses & Bungalows'],
+  ['condo', 'Apartments & Flats'],
+  ['plot', 'Residential Plots'],
+]
+
+const featureOptions = [
+  ['verifiedOnly', 'Photo & Phone Verified only'],
+  ['possessionReady', 'Possession ready'],
+  ['cornerOrPark', 'Corner or park facing'],
+]
 
 function ListingPage() {
-  const [city, setCity] = useState('All Pakistan')
-  const [view, setView] = useState('list')
-  const [sort, setSort] = useState('Newest verified')
+  const [filters, setFilters] = useState(initialFilters)
   const [toast, setToast] = useState('')
+  const savedProperties = useSavedProperties()
 
-  const cityFiltered = city === 'All Pakistan'
-    ? propertyListings
-    : propertyListings.filter((property) => property.city === city)
+  const saveProperty = (property) => {
+    try {
+      const saved = toggleSavedProperty(property)
+      setToast(saved ? `${property.address} saved.` : `${property.address} removed from saved.`)
+    } catch {
+      setToast('Could not update saved properties. Check browser storage settings and try again.')
+    }
+  }
 
-  const visibleListings = [...cityFiltered].sort((a, b) => {
-    if (sort === 'Price: Low to High') return parseFloat(a.price.match(/[\d.]+/)?.[0] || 0) - parseFloat(b.price.match(/[\d.]+/)?.[0] || 0)
-    if (sort === 'Price: High to Low') return parseFloat(b.price.match(/[\d.]+/)?.[0] || 0) - parseFloat(a.price.match(/[\d.]+/)?.[0] || 0)
-    return 0
+  const visibleListings = propertyListings.filter((property) => {
+    const searchText = `${property.city} ${property.address} ${property.details}`.toLowerCase()
+    const price = Number(property.price.match(/[\d.]+/)?.[0] || 0)
+    const isCornerOrPark = `${property.status} ${property.badge}`.toLowerCase()
+    const sizeMatches = filters.area === 'Any' || property.size.toLowerCase().includes(filters.area.toLowerCase())
+
+    return (
+      (!filters.keyword || searchText.includes(filters.keyword.trim().toLowerCase())) &&
+      price >= Number(filters.minPrice) &&
+      price <= Number(filters.maxPrice) &&
+      sizeMatches &&
+      filters.types.includes(property.category) &&
+      (!filters.verifiedOnly || property.badge === 'Verified') &&
+      (!filters.possessionReady || property.status.toLowerCase().includes('possession')) &&
+      (!filters.cornerOrPark || /corner|park/i.test(isCornerOrPark))
+    )
   })
 
-  const notify = (message) => setToast(message)
-  const cityChips = ['All Pakistan', 'Lahore', 'Islamabad', 'Karachi', '1 Kanal', '10 Marla']
+  const setFilter = (name, value) => {
+    setFilters((current) => ({ ...current, [name]: value }))
+  }
+
+  const toggleType = (type) => {
+    setFilters((current) => ({
+      ...current,
+      types: current.types.includes(type)
+        ? current.types.filter((selectedType) => selectedType !== type)
+        : [...current.types, type],
+    }))
+  }
+
+  const toggleFeature = (feature) => {
+    setFilters((current) => ({ ...current, [feature]: !current[feature] }))
+  }
+
+  const resetFilters = () => {
+    setFilters(initialFilters)
+    setToast('')
+  }
+
+  const cities = [...new Set(visibleListings.map((property) => property.city))]
 
   return (
     <div className="min-h-screen bg-[#faf8ff] text-slate-900">
-      <main id="top" className="mx-auto flex w-full max-w-7xl flex-col gap-6 px-6 py-8">
-        <section className="flex flex-col gap-4 border-b border-slate-200 pb-6">
-          <div className="flex flex-col items-start justify-between gap-4 md:flex-row md:items-end">
-            <div>
-              <p className="mb-1 text-sm font-medium text-sky-700">Pakistan · 14,820 verified listings</p>
-              <h1 className="text-[28px] font-bold leading-9 md:text-[36px]">Houses &amp; apartments for sale in Pakistan</h1>
+      <main className="mx-auto grid w-full max-w-7xl grid-cols-1 items-start gap-6 px-4 py-6 sm:px-6 lg:grid-cols-12">
+        <aside className="flex flex-col gap-5 rounded border border-slate-300 bg-white p-5 lg:col-span-4">
+          <div className="flex items-center justify-between border-b border-slate-200 pb-3">
+            <h1 className="text-xl font-bold">Search &amp; filter</h1>
+            <button type="button" onClick={resetFilters} className="text-xs font-bold text-blue-700 hover:underline">Reset all</button>
+          </div>
+
+          <label className="flex flex-col gap-1.5 text-xs font-bold">
+            City or society
+            <div className="relative">
+              <span className="material-symbols-outlined pointer-events-none absolute left-3 top-2.5 text-[18px] text-slate-500">search</span>
+              <input
+                type="search"
+                value={filters.keyword}
+                onChange={(event) => setFilter('keyword', event.target.value)}
+                placeholder="DHA Lahore, F-7, Clifton, Bahria..."
+                className="h-10 w-full rounded border border-slate-300 bg-white pl-10 pr-3 text-sm font-normal outline-none focus:border-blue-700 focus:ring-1 focus:ring-blue-700"
+              />
             </div>
-            <div className="flex flex-wrap items-center gap-3">
-              <button type="button" onClick={() => notify('Price alert created.')} className="flex items-center gap-2 rounded border border-blue-700 bg-slate-50 px-3 py-2 text-sm font-bold text-blue-700">
-                <span className="material-symbols-outlined text-[18px]">notifications_active</span>
-                Set price alert
-              </button>
-              <label className="flex items-center gap-2 text-sm">
-                <span className="font-bold text-slate-600">Sort</span>
-                <select value={sort} onChange={(event) => setSort(event.target.value)} className="rounded border border-slate-300 bg-white px-3 py-2 text-sm">
-                  <option>Newest verified</option>
-                  <option>Price: Low to High</option>
-                  <option>Price: High to Low</option>
-                  <option>Area: Marla / Kanal</option>
-                </select>
+          </label>
+
+          <div className="grid grid-cols-2 gap-3">
+            <label className="flex flex-col gap-1.5 text-xs font-bold">
+              Min price (PKR Crore)
+              <select value={filters.minPrice} onChange={(event) => setFilter('minPrice', event.target.value)} className="h-10 rounded border border-slate-300 bg-white px-2 text-sm font-normal">
+                <option value="0">Any</option>
+                <option value="2">2 Crore</option>
+                <option value="4">4 Crore</option>
+                <option value="7">7 Crore</option>
+              </select>
+            </label>
+            <label className="flex flex-col gap-1.5 text-xs font-bold">
+              Max price (PKR Crore)
+              <select value={filters.maxPrice} onChange={(event) => setFilter('maxPrice', event.target.value)} className="h-10 rounded border border-slate-300 bg-white px-2 text-sm font-normal">
+                <option value="5000">Any</option>
+                <option value="5">5 Crore</option>
+                <option value="8">8 Crore</option>
+                <option value="15">15 Crore</option>
+              </select>
+            </label>
+          </div>
+
+          <fieldset>
+            <legend className="mb-2 text-xs font-bold">Area size (Marla / Kanal)</legend>
+            <div className="grid grid-cols-4 gap-1.5">
+              {['Any', '5 Marla', '10 Marla', '1 Kanal'].map((area) => (
+                <button key={area} type="button" aria-pressed={filters.area === area} onClick={() => setFilter('area', area)} className={`rounded border px-1 py-2 text-xs font-bold ${filters.area === area ? 'border-blue-800 bg-blue-800 text-white' : 'border-slate-300 bg-white text-slate-700 hover:border-blue-700'}`}>
+                  {area}
+                </button>
+              ))}
+            </div>
+          </fieldset>
+
+          <fieldset className="flex flex-col gap-2">
+            <legend className="mb-1 text-xs font-bold">Property type</legend>
+            {typeOptions.map(([type, label]) => (
+              <label key={type} className="flex items-center gap-2 text-sm">
+                <input type="checkbox" checked={filters.types.includes(type)} onChange={() => toggleType(type)} className="rounded border-slate-300 text-blue-700 focus:ring-blue-700" />
+                {label}
               </label>
-              <div className="flex rounded border border-slate-300 bg-slate-100 p-1">
-                <button type="button" aria-pressed={view === 'list'} onClick={() => setView('list')} className={`flex items-center gap-1 rounded px-3 py-1.5 text-sm font-bold ${view === 'list' ? 'border border-slate-300 bg-white text-slate-950' : 'text-slate-500'}`}><span className="material-symbols-outlined text-[16px]">grid_view</span>List</button>
-                <button type="button" aria-pressed={view === 'map'} onClick={() => setView('map')} className={`flex items-center gap-1 rounded px-3 py-1.5 text-sm font-bold ${view === 'map' ? 'border border-slate-300 bg-white text-slate-950' : 'text-slate-500'}`}><span className="material-symbols-outlined text-[16px]">map</span>Map</button>
-              </div>
+            ))}
+          </fieldset>
+
+          <fieldset className="flex flex-col gap-2">
+            <legend className="mb-1 text-xs font-bold">Verification &amp; features</legend>
+            {featureOptions.map(([feature, label]) => (
+              <label key={feature} className="flex items-center gap-2 text-sm">
+                <input type="checkbox" checked={filters[feature]} onChange={() => toggleFeature(feature)} className="rounded border-slate-300 text-blue-700 focus:ring-blue-700" />
+                {label}
+              </label>
+            ))}
+          </fieldset>
+
+          <button type="button" onClick={() => setToast('Price alert created for your current filters.')} className="w-full rounded bg-sky-800 px-4 py-2.5 text-sm font-bold text-white hover:bg-sky-700">
+            Create PKR price alert
+          </button>
+        </aside>
+
+        <section className="flex min-w-0 flex-col gap-5 lg:col-span-8">
+          <div className="flex flex-wrap items-center justify-between gap-3 rounded border border-slate-300 bg-white p-4">
+            <h2 className="text-sm font-bold tabular-nums">{visibleListings.length} matching {visibleListings.length === 1 ? 'property' : 'properties'}</h2>
+            <div className="flex flex-wrap items-center gap-2">
+              {cities.length > 0 && <span className="rounded-full bg-sky-100 px-3 py-1 text-xs font-bold text-sky-900">{cities.join(' · ')}</span>}
+              {filters.verifiedOnly && <span className="rounded-full bg-sky-100 px-3 py-1 text-xs font-bold text-sky-900">Verified</span>}
+              {filters.area !== 'Any' && <span className="rounded-full bg-sky-100 px-3 py-1 text-xs font-bold text-sky-900">{filters.area}</span>}
             </div>
           </div>
-          <div className="flex flex-wrap gap-2">
-            {cityChips.map((chip) => (
-              <button key={chip} type="button" onClick={() => chip === '1 Kanal' || chip === '10 Marla' ? notify(`${chip} size filter applied.`) : setCity(chip)} className={`rounded-full border px-3 py-1.5 text-sm font-bold ${city === chip ? 'border-blue-700 bg-blue-700 text-white' : 'border-slate-300 bg-white text-slate-900 hover:bg-slate-100'}`}>
-                {chip === 'All Pakistan' ? 'All Pakistan (6)' : chip}
-              </button>
-            ))}
-          </div>
-        </section>
 
-        {view === 'list' ? (
-          <section className="grid grid-cols-1 gap-6 md:grid-cols-2 lg:grid-cols-3">
-            {visibleListings.map((listing) => (
-              <Link key={listing.id} to={`/property/${listing.id}`} state={{ from: '/buy' }} className="flex h-full overflow-hidden rounded-lg border border-slate-300 bg-white text-inherit no-underline transition-shadow hover:shadow-md">
-                <div className="flex w-full flex-col">
-                  <div className="relative aspect-[16/10] w-full overflow-hidden bg-slate-100">
-                    <img src={listing.image} alt={listing.address} className="h-full w-full object-cover" />
-                    <span className={`absolute left-3 top-3 rounded-full px-2.5 py-1 text-xs font-bold ${listing.badgeStyle}`}>{listing.badge}</span>
-                  </div>
-                  <div className="flex flex-1 flex-col justify-between gap-4 p-5">
-                    <div>
-                      <div className="flex items-baseline justify-between gap-2">
-                        <h2 className="text-[22px] font-bold tabular-nums">{listing.price}</h2>
-                        <span className="text-sm font-bold text-sky-700">{listing.city}</span>
+          {visibleListings.length > 0 ? (
+            <div className="grid grid-cols-1 items-stretch gap-5 sm:grid-cols-2">
+              {visibleListings.map((listing) => (
+                <article key={listing.id} className="relative flex h-full flex-col overflow-hidden rounded border border-slate-300 bg-white transition-shadow hover:shadow-md">
+                  <Link to={`/property/${listing.id}`} state={{ from: '/buy' }} className="flex h-full flex-col text-inherit no-underline">
+                    <div className="aspect-[16/10] w-full overflow-hidden bg-slate-100">
+                      <img src={listing.image} alt={listing.address} className="h-full w-full object-cover" />
+                    </div>
+                    <div className="flex flex-1 flex-col justify-between gap-3 p-4">
+                      <div>
+                        <div className="flex items-baseline justify-between gap-2">
+                          <h3 className="text-lg font-bold tabular-nums">{listing.price}</h3>
+                          <span className="text-xs font-bold text-sky-700">{listing.city}</span>
+                        </div>
+                        <p className="text-sm text-slate-600">{listing.details}</p>
+                        <p className="mt-1 text-sm font-bold">{listing.address}</p>
                       </div>
-                      <p className="mt-1 text-sm text-slate-600 tabular-nums">{listing.details}</p>
-                      <p className="mt-1 text-base font-bold text-slate-900">{listing.address}</p>
+                      <div className="flex items-center justify-between border-t border-slate-200 pt-2">
+                        <span className={`text-xs font-bold ${listing.badge === 'Verified' ? 'text-green-700' : 'text-slate-600'}`}>{listing.badge === 'Verified' ? 'Verified' : listing.status}</span>
+                        <span className="text-xs font-bold text-blue-700">View details</span>
+                      </div>
                     </div>
-                    <div className="flex items-center justify-between border-t border-slate-200 pt-3">
-                      <span className="text-sm text-slate-600">{listing.status}</span>
-                      <span className="text-sm font-bold text-blue-700">View details →</span>
-                    </div>
-                  </div>
-                </div>
-              </Link>
-            ))}
-          </section>
-        ) : (
-          <section className="grid min-h-[420px] grid-cols-1 overflow-hidden rounded-lg border border-slate-300 bg-slate-100 lg:grid-cols-[2fr_1fr]">
-            <div className="flex min-h-[420px] flex-col justify-between p-8">
-              <div className="flex justify-between"><strong>Pakistan Society &amp; Sector Map</strong><span className="text-sm text-slate-600">{visibleListings.length} pinned properties</span></div>
-              <div className="grid gap-3 sm:grid-cols-2">{visibleListings.map((listing) => <Link key={listing.id} to={`/property/${listing.id}`} state={{ from: '/buy' }} className="rounded border border-slate-300 bg-white p-3 text-left text-sm font-bold text-inherit no-underline">{listing.price.replace('PKR ', '')} · {listing.city}</Link>)}</div>
-              <p className="text-sm text-slate-600">Select a property to view its photos, details, and agent contact information.</p>
+                  </Link>
+                  <button type="button" aria-label={`${savedProperties.some((saved) => saved.id === listing.id) ? 'Remove' : 'Save'} ${listing.address}`} aria-pressed={savedProperties.some((saved) => saved.id === listing.id)} onClick={() => saveProperty(listing)} className="absolute right-3 top-3 grid h-9 w-9 place-items-center rounded-full border border-slate-300 bg-white text-blue-700">
+                    <span className="material-symbols-outlined text-[18px]">{savedProperties.some((saved) => saved.id === listing.id) ? 'bookmark' : 'bookmark_border'}</span>
+                  </button>
+                </article>
+              ))}
             </div>
-            <aside className="flex flex-col justify-between gap-6 border-t border-slate-300 bg-white p-6 lg:border-l lg:border-t-0">
-              <div><p className="text-xs font-bold text-sky-700">Featured listing</p><h2 className="mt-2 text-xl font-bold">{propertyListings[0].address}</h2><p className="mt-2 text-xl font-bold text-blue-700">{propertyListings[0].price}</p><p className="mt-2 text-sm text-slate-600">{propertyListings[0].details}</p></div>
-              <Link to={`/property/${propertyListings[0].id}`} state={{ from: '/buy' }} className="rounded bg-blue-800 py-3 text-center text-sm font-bold text-white no-underline">View property details</Link>
-            </aside>
-          </section>
-        )}
-
-        <nav aria-label="Listing pages" className="flex flex-col items-start justify-between gap-3 border-t border-slate-200 pt-6 sm:flex-row sm:items-center">
-          <p className="text-sm text-slate-600">Showing 1–{visibleListings.length} of 14,820 listings</p>
-          <div className="flex items-center gap-2">
-            <button type="button" disabled className="cursor-not-allowed rounded border border-slate-300 bg-slate-100 px-3 py-1.5 text-sm font-bold text-slate-400">Previous</button>
-            {[1, 2, 3].map((page) => <button key={page} type="button" onClick={() => notify(`Page ${page} opened.`)} className={`rounded px-3 py-1.5 text-sm font-bold ${page === 1 ? 'bg-blue-700 text-white' : 'border border-slate-300 bg-white text-slate-900'}`}>{page}</button>)}
-            <button type="button" onClick={() => notify('Next page opened.')} className="rounded border border-slate-300 bg-white px-3 py-1.5 text-sm font-bold">Next</button>
-          </div>
-        </nav>
+          ) : (
+            <div className="rounded border border-slate-300 bg-white px-6 py-12 text-center">
+              <h3 className="text-lg font-bold">No properties match these filters</h3>
+              <p className="mt-2 text-sm text-slate-600">Try changing your search or resetting the filters.</p>
+              <button type="button" onClick={resetFilters} className="mt-4 rounded bg-blue-800 px-4 py-2 text-sm font-bold text-white">Reset filters</button>
+            </div>
+          )}
+        </section>
       </main>
       {toast && <div role="status" className="fixed bottom-6 right-6 z-50 flex max-w-sm items-center gap-4 rounded border border-slate-600 bg-slate-800 px-5 py-3 text-sm text-white shadow-xl"><span>{toast}</span><button type="button" onClick={() => setToast('')} className="font-bold text-blue-300">Dismiss</button></div>}
     </div>

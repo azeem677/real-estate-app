@@ -7,6 +7,7 @@ import HomeFinancePage from './pages/HomeFinancePage.jsx'
 import AreaRatesPage from './pages/AreaRatesPage.jsx'
 import PropertyDetailPage from './pages/PropertyDetailPage.jsx'
 import PostPropertyPage from './pages/PostPropertyPage.jsx'
+import SavedPropertiesPage from './pages/SavedPropertiesPage.jsx'
 
 function App() {
   return (
@@ -20,6 +21,7 @@ function App() {
       <Route path="/listings" element={<ListingPage />} />
       <Route path="/property/:propertyId" element={<PropertyDetailPage />} />
       <Route path="/post-property" element={<PostPropertyPage />} />
+      <Route path="/saved" element={<SavedPropertiesPage />} />
     </Routes>
   )
 }
