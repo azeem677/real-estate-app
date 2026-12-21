@@ -19,7 +19,7 @@ export default function Header({ savedCount = 0 }) {
             <NavLink to="/plots" className={({ isActive }) => `border-b-2 py-[21px] text-sm font-bold no-underline ${isActive ? 'border-blue-700 text-blue-700' : 'border-transparent text-slate-600'}`}>Plots &amp; Societies</NavLink>
             <NavLink to="/finance" className={({ isActive }) => `border-b-2 py-[21px] text-sm font-bold no-underline ${isActive ? 'border-blue-700 text-blue-700' : 'border-transparent text-slate-600'}`}>Home Finance</NavLink>
             <NavLink to="/area-rates" className={({ isActive }) => `border-b-2 py-[21px] text-sm font-bold no-underline ${isActive ? 'border-blue-700 text-blue-700' : 'border-transparent text-slate-600'}`}>Area Rates</NavLink>
-          
+            {/* <Link to="/#agents" className="border-b-2 border-transparent py-[21px] text-sm font-bold text-slate-600 no-underline">Agents</Link> */}
           </nav>
         </div>
 
@@ -32,7 +32,11 @@ export default function Header({ savedCount = 0 }) {
             <span className="hidden sm:inline">Saved</span>
             <span className="grid h-5 min-w-5 place-items-center rounded-full bg-blue-700 px-1.5 text-xs text-white">{savedCount}</span>
           </Link>
-          <Link to="/post-property" className="hidden h-10 items-center rounded bg-blue-800 px-5 text-sm font-bold leading-10 text-white no-underline sm:flex">Post property</Link>
+          <Link to="/dashboard" className="hidden h-10 items-center gap-1.5 rounded border border-slate-300 bg-white px-3 text-xs font-bold text-slate-900 no-underline sm:flex">
+            <span className="material-symbols-outlined text-[16px] text-blue-700">dashboard</span>
+            Dashboard
+          </Link>
+          {/* <Link to="/post-property" className="hidden h-10 items-center rounded bg-blue-800 px-5 text-sm font-bold leading-10 text-white no-underline sm:flex">Post property</Link> */}
         </div>
         {menuOpen && (
           <nav id="mobile-navigation" aria-label="Mobile navigation" className="absolute left-0 right-0 top-full z-50 flex flex-col border border-slate-200 bg-white p-3 shadow-lg lg:hidden">
@@ -42,7 +46,9 @@ export default function Header({ savedCount = 0 }) {
               ['/plots', 'Plots & Societies'],
               ['/finance', 'Home Finance'],
               ['/area-rates', 'Area Rates'],
+              ['/#agents', 'Agents'],
               ['/saved', `Saved properties (${savedCount})`],
+              ['/dashboard', 'Dashboard'],
               ['/post-property', 'Post property'],
             ].map(([to, label]) => (
               <NavLink key={to} to={to} onClick={() => setMenuOpen(false)} className={({ isActive }) => `rounded px-3 py-3 text-sm font-bold no-underline ${isActive ? 'bg-blue-50 text-blue-700' : 'text-slate-700 hover:bg-slate-50'}`}>

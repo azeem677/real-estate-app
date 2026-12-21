@@ -54,7 +54,7 @@ export default function PostPropertyPage() {
     <main className="min-h-screen bg-[#faf8ff] text-slate-900">
       <header className="border-b border-slate-200 bg-white">
         <div className="mx-auto flex h-16 max-w-5xl items-center justify-between px-4 sm:px-6">
-          <Link to="/" className="text-sm font-bold text-slate-700 no-underline">← Back to dashboard</Link>
+          <Link to="/dashboard" className="text-sm font-bold text-slate-700 no-underline">← Back to dashboard</Link>
           <Link to="/" className="hidden text-lg font-bold text-slate-900 no-underline sm:block">EstateHub</Link>
           <button type="button" onClick={saveDraft} className="rounded border border-slate-300 bg-white px-3 py-2 text-xs font-bold">Save draft</button>
         </div>

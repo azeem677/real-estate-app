@@ -8,10 +8,14 @@ import AreaRatesPage from './pages/AreaRatesPage.jsx'
 import PropertyDetailPage from './pages/PropertyDetailPage.jsx'
 import PostPropertyPage from './pages/PostPropertyPage.jsx'
 import SavedPropertiesPage from './pages/SavedPropertiesPage.jsx'
+import LoginPage from './pages/LoginPage.jsx'
+import DashboardPage from './pages/DashboardPage.jsx'
 
 function App() {
   return (
     <Routes>
+      <Route path="/login" element={<LoginPage />} />
+      <Route path="/dashboard" element={<DashboardPage />} />
       <Route path="/" element={<HomePage />} />
       <Route path="/buy" element={<ListingPage />} />
       <Route path="/rent" element={<RentPage />} />
