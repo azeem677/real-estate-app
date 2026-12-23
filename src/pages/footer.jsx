@@ -1,3 +1,5 @@
+import { Link } from 'react-router-dom'
+
 export default function Footer() {
   return (
     <footer className="border-t border-slate-700 bg-slate-800 text-slate-100">
@@ -11,7 +13,7 @@ export default function Footer() {
           <a href="#mortgage" className="text-slate-100 no-underline">Home Finance</a>
           <a href="#valuation" className="text-slate-100 no-underline">Property Valuation</a>
           <a href="#insights" className="text-slate-100 no-underline">Area Rates</a>
-          <a href="#agents" className="text-slate-100 no-underline">Verified Dealers</a>
+          <Link to="/agents" className="text-slate-100 no-underline">Verified Dealers</Link>
         </nav>
       </div>
     </footer>

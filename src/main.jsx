@@ -13,7 +13,9 @@ function RootLayout() {
   const { pathname } = location
   const isPostPropertyPage = pathname === '/post-property'
   const isLoginPage = pathname === '/login'
-  const requiresLogin = pathname !== '/' && !isLoginPage
+  const isAdminDashboardPage = pathname.startsWith('/admin-dashboard')
+  const isPublicAgentPage = pathname === '/agents' || pathname === '/agents/register-dealer'
+  const requiresLogin = pathname !== '/' && !isPublicAgentPage && !isLoginPage
   const savedProperties = useSavedProperties()
 
   if (requiresLogin && !isAuthenticated()) {
@@ -22,9 +24,9 @@ function RootLayout() {
 
   return (
     <>
-      {!isPostPropertyPage && !isLoginPage && <Header savedCount={savedProperties.length} />}
+      {!isPostPropertyPage && !isLoginPage && !isAdminDashboardPage && <Header savedCount={savedProperties.length} />}
       <App />
-      {!isPostPropertyPage && !isLoginPage && <Footer />}
+      {!isPostPropertyPage && !isLoginPage && !isAdminDashboardPage && <Footer />}
     </>
   )
 }
